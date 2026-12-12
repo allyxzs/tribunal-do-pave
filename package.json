@@ -1,0 +1,1 @@
+{"description":"Jogo brasileiro de dedução culinária: interrogue testemunhas, dê o veredito e baixe a ata.","engines":{"node":">=18"},"name":"tribunal-do-pave","private":true,"scripts":{"check":"node --check jogo.js && node --check casos.js","test":"node --test tests/engine.test.js"},"version":"1.0.0"}
