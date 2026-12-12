@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ["18", "20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Sintaxe
+        run: npm run check
+      - name: Testes do motor
+        run: npm test
+      - name: Smoke test
+        run: |
+          test -s index.html
+          grep -q "<title>Tribunal do Pavê</title>" index.html
+          node -e "const fs=require('fs');const fonte=fs.readFileSync('casos.js','utf8');const casos=new Function(fonte+'; return casos;')();const {casosValidos}=require('./jogo.js');if(casosValidos(casos).length!==casos.length)process.exit(1);console.log('casos válidos:',casos.length)"
